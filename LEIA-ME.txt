@@ -1,0 +1,19 @@
+ASMR BUILDER - LIVE NO TIKTOK (sem TikFinity)
+==============================================
+Servidor grátis no Render que mostra o jogo e lê os presentes da sua live pelo @ do link.
+
+LINK PARA O TIKTOK LIVE STUDIO (fonte "Link", 1080 x 1920):
+  https://SEU-SERVICO.onrender.com/?u=SEU_USUARIO
+  (troque SEU-SERVICO pelo nome do serviço no Render e SEU_USUARIO pelo seu @, sem o @)
+
+PRESENTES
+  Rosa     = um passo da etapa atual (fileira de tijolos, pedaço de parede, porta/janela,
+             10 telhas, uma instalação ou um item do jardim)
+  Capivara = conclui uma etapa grande da casa (no mínimo 40 peças)
+
+DICAS
+  - O plano grátis do Render "dorme" depois de 15 minutos sem uso. Abra o link uns
+    2 minutos antes da live para ele acordar.
+  - O jogo tenta entrar na live sozinho e continua tentando até a live começar.
+  - Painel de teste: tecla H (aparece só para você, se conseguir interagir com a fonte).
+  - Conferir o servidor: https://SEU-SERVICO.onrender.com/status

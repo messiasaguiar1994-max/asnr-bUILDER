@@ -1,0 +1,13 @@
+# Servidor do ASMR Builder no Render (plano grátis).
+# Mostra o jogo (link para o TikTok LIVE Studio) e lê os presentes da live pelo @ do link.
+services:
+  - type: web
+    name: asmr-builder
+    runtime: node
+    plan: free
+    buildCommand: cd servidor && npm install
+    startCommand: node servidor/server.js
+    healthCheckPath: /status
+    envVars:
+      - key: EULER_API_KEY
+        sync: false

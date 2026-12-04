@@ -1,0 +1,14 @@
+{
+  "name": "asmr-builder-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor do ASMR Builder: mostra o jogo e lê os presentes da live do TikTok",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "tiktok-live-connector": "2.5.0",
+    "ws": "^8.18.0"
+  }
+}

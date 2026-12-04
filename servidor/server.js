@@ -64,7 +64,7 @@ const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
   if (url.pathname === '/status') {
     res.writeHead(200, { 'Content-Type': 'application/json', ...CORS });
-    return res.end(JSON.stringify({ ok: true, jogo: 'asmr-builder', usuario: atual, estado: ultimoStatus.state, mensagem: ultimoStatus.msg, comentariosRecebidos: comentarios, ultimoComentario, appsConectados: clientes.size }));
+    return res.end(JSON.stringify({ ok: true, jogo: 'asmr-builder', usuario: atual, estado: ultimoStatus.state, mensagem: ultimoStatus.msg, comentariosRecebidos: comentarios, ultimoComentario, presentesRecebidos: presentes, ultimoPresente, appsConectados: clientes.size }));
   }
   if (url.pathname === '/foto') return foto(res, url.searchParams.get('u') || '');
   try { if (arquivoDoJogo(res, url.pathname)) return; } catch { /* segue */ }
@@ -77,6 +77,8 @@ const wss = new WebSocketServer({ server, path: '/ws' });
 const clientes = new Set();
 let comentarios = 0;
 let ultimoComentario = null;
+let presentes = 0;
+let ultimoPresente = null;
 let ultimoStatus = { type: 'status', state: 'idle', msg: 'Esperando o jogo informar o @ da live.' };
 const enviar = (ws, obj) => { try { ws.send(JSON.stringify(obj)); } catch { /* */ } };
 const todos = (obj) => { for (const c of clientes) enviar(c, obj); };
@@ -133,7 +135,10 @@ async function ligarLive(nome) {
   c.on(WebcastEvent.CHAT, aoComentar);
   c.on(WebcastEvent.GIFT, (d) => {
     const g = d.giftDetails || {};
+    console.log(`[presente] ${usuario(d).nome}: ${g.giftName || d.giftId} x${d.repeatCount || 1} (tipo ${g.giftType}, fim ${d.repeatEnd})`);
     if (g.giftType === 1 && !d.repeatEnd) return; // sequência (combo) ainda em andamento
+    presentes++;
+    ultimoPresente = { de: usuario(d).nome, nome: g.giftName || `id ${d.giftId}`, quantidade: Number(d.repeatCount || 1), hora: new Date().toISOString() };
     todos({
       type: 'gift',
       user: usuario(d),

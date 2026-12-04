@@ -134,15 +134,20 @@ async function ligarLive(nome) {
   };
   c.on(WebcastEvent.CHAT, aoComentar);
   c.on(WebcastEvent.GIFT, (d) => {
-    const g = d.giftDetails || {};
-    console.log(`[presente] ${usuario(d).nome}: ${g.giftName || d.giftId} x${d.repeatCount || 1} (tipo ${g.giftType}, fim ${d.repeatEnd})`);
-    if (g.giftType === 1 && !d.repeatEnd) return; // sequência (combo) ainda em andamento
+    // o nome do presente às vezes não vem; então também mandamos o id e o valor em moedas
+    const g = d.giftDetails || {}, x = d.gift || {};
+    const nome = d.giftName || g.giftName || x.name || '';
+    const tipo = d.giftType ?? g.giftType ?? x.type;
+    const moedas = Number(d.diamondCount ?? g.diamondCount ?? x.diamondCount ?? 0);
+    const id = Number(d.giftId ?? x.id ?? 0);
+    console.log(`[presente] ${usuario(d).nome}: ${nome || 'sem nome'} id ${id} moedas ${moedas} x${d.repeatCount || 1} (tipo ${tipo}, fim ${d.repeatEnd})`);
+    if (tipo === 1 && !d.repeatEnd) return; // sequência (combo) ainda em andamento
     presentes++;
-    ultimoPresente = { de: usuario(d).nome, nome: g.giftName || `id ${d.giftId}`, quantidade: Number(d.repeatCount || 1), hora: new Date().toISOString() };
+    ultimoPresente = { de: usuario(d).nome, nome: nome || `id ${id}`, id, moedas, quantidade: Number(d.repeatCount || 1), hora: new Date().toISOString() };
     todos({
       type: 'gift',
       user: usuario(d),
-      presente: { nome: g.giftName || `Presente ${d.giftId || ''}`.trim(), quantidade: Number(d.repeatCount || 1), diamantes: Number(g.diamondCount || 0), imagem: img(g.giftImage) },
+      presente: { nome, id, quantidade: Number(d.repeatCount || 1), diamantes: moedas, imagem: img(g.giftImage) },
     });
   });
   c.on(WebcastEvent.FOLLOW, (d) => todos({ type: 'follow', user: usuario(d) }));
